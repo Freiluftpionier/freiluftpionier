@@ -1,0 +1,29 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import TourFilterIsland from '../../components/islands/TourFilterIsland';
+import Section from '../../components/ui/Section.astro';
+import { getAllTours } from '../../lib/content';
+
+const tours = await getAllTours();
+const serializedTours = tours.map((tour) => ({
+  title: tour.data.title,
+  slug: tour.slug,
+  excerpt: tour.data.excerpt,
+  region: tour.data.region,
+  difficulty: tour.data.difficulty,
+  duration: tour.data.duration,
+  priceFrom: tour.data.priceFrom,
+  familySuitable: tour.data.familySuitable,
+}));
+---
+
+<PageLayout
+  title="Touren"
+  description="Filterbare Übersicht redaktionell gepflegter Touren aus der Astro Content Collection."
+  eyebrow="Content Collection: tours"
+  canonicalPath="/touren"
+>
+  <Section title="Tourenübersicht" description="Die Touren selbst sind redaktionell gepflegt und bleiben unabhängig von dynamischen Veranstaltungsterminen sauber versionierbar.">
+    <TourFilterIsland client:load tours={serializedTours} />
+  </Section>
+</PageLayout>

@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Badge from '../ui/Badge.astro';
+import { formatCurrency, withBase } from '../../lib/utils';
+
+interface Props {
+  tour: CollectionEntry<'tours'>;
+}
+
+const { tour } = Astro.props;
+---
+
+<Section eyebrow="Signature Tour" title={tour.data.title} description={tour.data.description}>
+  <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="surface-card overflow-hidden p-8">
+      <div class="rounded-[1.5rem] px-6 py-24 text-white" style={`background-image: linear-gradient(180deg, rgba(20,36,37,0.3), rgba(20,36,37,0.6)), url('${withBase('/patterns/topography.svg')}')`}>
+        <p class="max-w-xl text-lg leading-8 text-white/80">{tour.data.excerpt}</p>
+      </div>
+    </div>
+    <div class="surface-card p-8">
+      <div class="flex flex-wrap gap-2">
+        <Badge>{tour.data.region}</Badge>
+        <Badge tone="neutral">{tour.data.difficulty}</Badge>
+      </div>
+      <dl class="mt-6 grid grid-cols-2 gap-4 text-sm text-slate-600">
+        <div><dt class="font-semibold text-pine">Distanz</dt><dd>{tour.data.distanceKm} km</dd></div>
+        <div><dt class="font-semibold text-pine">Dauer</dt><dd>{tour.data.duration}</dd></div>
+        <div><dt class="font-semibold text-pine">Gruppe</dt><dd>{tour.data.groupSizeMin} bis {tour.data.groupSizeMax} Personen</dd></div>
+        <div><dt class="font-semibold text-pine">ab</dt><dd>{formatCurrency(tour.data.priceFrom)}</dd></div>
+      </dl>
+      <ul class="mt-6 space-y-3 text-sm leading-7 text-slate-600">
+        {tour.data.highlights.map((highlight) => <li>{highlight}</li>)}
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href={`/touren/${tour.slug}`}>Tour im Detail</Button>
+        <Button href="/veranstaltungen" variant="secondary">Termine ansehen</Button>
+      </div>
+    </div>
+  </div>
+</Section>

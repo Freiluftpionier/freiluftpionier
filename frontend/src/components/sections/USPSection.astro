@@ -1,0 +1,38 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import { trustItems } from '../../lib/site';
+---
+
+<Section
+  eyebrow="Vertrauen"
+  title="Warum mit mir wandern?"
+  description="Professionelle Führung, regionale Einordnung und eine Dramaturgie, die Naturerlebnis, Geschichte und persönliche Betreuung zusammenführt."
+>
+  <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <Card>
+      <h3 class="text-3xl">Ruhig, präzise und auf den Punkt geführt</h3>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Gute Führung heißt hier: klare Kommunikation, tragfähige Planung und die Fähigkeit, Gruppen in einen gemeinsamen Rhythmus zu bringen.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {trustItems.map((item) => <Badge tone="neutral">{item}</Badge>)}
+      </div>
+    </Card>
+    <Card class="grid gap-4 md:grid-cols-3">
+      <div>
+        <h3 class="text-2xl">Natur</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Landschaften werden nicht nur begangen, sondern mit Blick auf Form, Rhythmus und Atmosphäre gelesen.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl">Kultur</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Regionalgeschichte und Erzählung entstehen organisch aus dem Weg statt als zusätzliche Pflichtinformation.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl">Planung</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Von der Erstberatung bis zur Durchführung bleibt der Rahmen schlank, hochwertig und gut wartbar.</p>
+      </div>
+    </Card>
+  </div>
+</Section>

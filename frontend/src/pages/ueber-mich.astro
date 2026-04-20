@@ -1,0 +1,30 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Card from '../components/ui/Card.astro';
+
+---
+
+<PageLayout
+  title="Über mich"
+  description="FreiluftPionier steht für professionelle Wanderführung, regionale Einordnung und Formate mit ruhiger, hochwertiger Handschrift."
+  eyebrow="Profil"
+  canonicalPath="/ueber-mich"
+>
+  <Section title="Wanderführung mit erzählerischer Tiefe">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <Card>
+        <h2 class="text-3xl">Haltung</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          Mich interessieren Landschaften nicht nur als Kulisse, sondern als lesbare Räume. Genau daraus entstehen Touren, die Natur, Kultur und Regionalgeschichte miteinander verbinden.
+        </p>
+      </Card>
+      <Card>
+        <h2 class="text-3xl">Qualifikation</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          DAV Wanderleiter (Trainer C), tiefe Regionalkenntnis zwischen Jena, Saaletal und Schiefergebirge sowie ein starker Hintergrund in Storytelling und Vermittlung.
+        </p>
+      </Card>
+    </div>
+  </Section>
+</PageLayout>

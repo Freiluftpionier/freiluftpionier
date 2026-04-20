@@ -1,0 +1,27 @@
+---
+import Button from '../ui/Button.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href?: string;
+  label?: string;
+}
+
+const {
+  title,
+  description,
+  href = '/kontakt',
+  label = 'Format anfragen',
+} = Astro.props;
+---
+
+<div class="my-10 rounded-[1.75rem] bg-pine px-6 py-8 text-white">
+  <h3 class="text-3xl text-white">{title}</h3>
+  <p class="mt-4 max-w-2xl text-base leading-7 text-white/80">{description}</p>
+  <div class="mt-6">
+    <Button href={href} variant="secondary" class="border-white/20 bg-white text-pine hover:bg-white/90">
+      {label}
+    </Button>
+  </div>
+</div>

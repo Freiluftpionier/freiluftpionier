@@ -1,0 +1,43 @@
+---
+import { mainNavigation } from '../../lib/site';
+import { withBase } from '../../lib/utils';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<details class="group relative lg:hidden">
+  <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 shadow-soft marker:content-none">
+    Menü
+    <span class="transition group-open:rotate-45">+</span>
+  </summary>
+  <div class="absolute right-0 z-20 mt-3 w-72 rounded-[1.5rem] border border-white/60 bg-white/95 p-3 shadow-soft backdrop-blur">
+    <nav aria-label="Mobile Navigation">
+      <ul class="space-y-1">
+        {mainNavigation.map((item) => {
+          const resolvedHref = withBase(item.href);
+          const active = item.href === '/'
+            ? currentPath === resolvedHref
+            : currentPath === resolvedHref || currentPath.startsWith(`${resolvedHref}/`);
+
+          return (
+            <li>
+              <a
+                href={resolvedHref}
+                class:list={[
+                  'block rounded-2xl px-4 py-3 text-sm font-medium',
+                  active ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-brand-50',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</details>

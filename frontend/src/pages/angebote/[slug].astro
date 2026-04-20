@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ContactCTA from '../../components/ui/ContactCTA.astro';
+import Container from '../../components/ui/Container.astro';
+import Badge from '../../components/ui/Badge.astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const offers = await getCollection('offers');
+  return offers.map((offer) => ({
+    params: { slug: offer.slug },
+    props: { offer },
+  }));
+}
+
+const { offer } = Astro.props;
+const { Content } = await render(offer);
+---
+
+<PageLayout
+  title={offer.data.title}
+  description={offer.data.excerpt}
+  eyebrow={offer.data.audience}
+  canonicalPath={`/angebote/${offer.slug}`}
+>
+  <Container class="pb-12">
+    <div class="grid gap-6 lg:grid-cols-[0.72fr_0.28fr]">
+      <div class="surface-card px-6 py-8 sm:px-10">
+        <div class="prose-freiluft">
+          <Content />
+        </div>
+      </div>
+      <aside class="surface-card h-fit p-6">
+        <Badge>{offer.data.audience}</Badge>
+        <h2 class="mt-5 text-3xl">Rahmen</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-slate-600">
+          {offer.data.summaryPoints.map((point) => <li>{point}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </Container>
+  <ContactCTA />
+</PageLayout>

@@ -1,0 +1,36 @@
+---
+import { mainNavigation } from '../../lib/site';
+import { cn, withBase } from '../../lib/utils';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<nav aria-label="Hauptnavigation" class="hidden lg:block">
+  <ul class="flex items-center gap-2">
+    {mainNavigation.map((item) => {
+      const resolvedHref = withBase(item.href);
+      const active = item.href === '/'
+        ? currentPath === resolvedHref
+        : currentPath === resolvedHref || currentPath.startsWith(`${resolvedHref}/`);
+
+      return (
+        <li>
+          <a
+            href={resolvedHref}
+            class={cn(
+              'rounded-full px-4 py-2 text-sm font-medium',
+              active ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-brand-50 hover:text-brand-700',
+            )}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

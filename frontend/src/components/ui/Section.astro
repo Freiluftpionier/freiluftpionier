@@ -1,0 +1,29 @@
+---
+import Container from './Container.astro';
+import { cn } from '../../lib/utils';
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  class?: string;
+  contentClass?: string;
+}
+
+const { title, eyebrow, description, class: className, contentClass } = Astro.props;
+---
+
+<section class={cn('py-16 sm:py-20', className)}>
+  <Container>
+    {(eyebrow || title || description) && (
+      <div class="mb-10 max-w-3xl">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {title && <h2 class="text-4xl sm:text-5xl">{title}</h2>}
+        {description && <p class="mt-4 text-lg leading-8 text-slate-600">{description}</p>}
+      </div>
+    )}
+    <div class={contentClass}>
+      <slot />
+    </div>
+  </Container>
+</section>

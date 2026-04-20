@@ -1,0 +1,29 @@
+---
+import MainLayout from './MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  image?: string;
+  canonicalPath?: string;
+}
+
+const { title, description, eyebrow, image, canonicalPath } = Astro.props;
+---
+
+<MainLayout title={title} description={description} image={image} canonicalPath={canonicalPath}>
+  <section class="py-14 sm:py-20">
+    <Container>
+      <div class="surface-card hero-glow overflow-hidden px-6 py-10 text-white sm:px-10 sm:py-14">
+        {eyebrow && <span class="eyebrow border-white/20 bg-white/10 text-white/80">{eyebrow}</span>}
+        <div class="max-w-3xl">
+          <h1 class="text-5xl text-white sm:text-6xl">{title}</h1>
+          <p class="mt-5 text-lg leading-8 text-white/80">{description}</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+  <slot />
+</MainLayout>

@@ -1,0 +1,36 @@
+---
+import Container from '../ui/Container.astro';
+import { footerNavigation } from '../../lib/site';
+import { withBase } from '../../lib/utils';
+---
+
+<footer class="border-t border-brand-100/80 bg-white/90 py-12 backdrop-blur">
+  <Container class="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <div class="font-serif text-3xl text-pine">FreiluftPionier</div>
+      <p class="mt-4 max-w-md text-sm leading-7 text-slate-600">
+        Premium-Wandererlebnisse zwischen Jena, Saaletal und Ostthüringer Schiefergebirge.
+        Professionell geführt, kulturell erzählt und sorgfältig geplant.
+      </p>
+      <p class="mt-6 text-sm text-slate-500">Kontakt: kontakt@freiluftpionier.de</p>
+    </div>
+
+    <div>
+      <h2 class="text-lg">Angebote</h2>
+      <ul class="mt-4 space-y-3 text-sm text-slate-600">
+        {footerNavigation.angebote.map((item) => (
+          <li><a href={withBase(item.href)} class="hover:text-brand-700">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-lg">Service</h2>
+      <ul class="mt-4 space-y-3 text-sm text-slate-600">
+        {footerNavigation.service.map((item) => (
+          <li><a href={withBase(item.href)} class="hover:text-brand-700">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</footer>

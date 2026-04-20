@@ -1,0 +1,29 @@
+---
+import ContactFormIsland from '../components/islands/ContactFormIsland';
+import PageLayout from '../layouts/PageLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Card from '../components/ui/Card.astro';
+
+---
+
+<PageLayout
+  title="Kontakt"
+  description="Anfragen zu Touren, Firmenformaten, Übernachtungen und individuellen Planungen laufen bewusst über einen klaren, schlanken Kontaktweg."
+  eyebrow="Kontakt"
+  canonicalPath="/kontakt"
+>
+  <Container class="grid gap-6 pb-10 lg:grid-cols-[0.68fr_0.32fr]">
+    <ContactFormIsland client:load />
+    <Card>
+      <h2 class="text-3xl">Direkter Draht</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Für Erstgespräche, Firmenanfragen oder die Planung individueller Formate ist der persönliche Austausch meist der schnellste Weg.
+      </p>
+      <dl class="mt-6 space-y-4 text-sm text-slate-600">
+        <div><dt class="font-semibold text-pine">E-Mail</dt><dd>kontakt@freiluftpionier.de</dd></div>
+        <div><dt class="font-semibold text-pine">Region</dt><dd>Jena, Saaletal, Ostthüringen</dd></div>
+        <div><dt class="font-semibold text-pine">Antwortfenster</dt><dd>in der Regel innerhalb von 1 bis 2 Werktagen</dd></div>
+      </dl>
+    </Card>
+  </Container>
+</PageLayout>

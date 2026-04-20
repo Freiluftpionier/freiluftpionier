@@ -1,0 +1,20 @@
+---
+import { cn } from '../../lib/utils';
+
+interface Props {
+  tone?: 'brand' | 'sand' | 'neutral';
+  class?: string;
+}
+
+const { tone = 'brand', class: className } = Astro.props;
+
+const tones = {
+  brand: 'border-brand-200 bg-brand-50 text-brand-700',
+  sand: 'border-sand-200 bg-sand-50 text-sand-800',
+  neutral: 'border-slate-200 bg-white text-slate-700',
+};
+---
+
+<span class={cn('inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]', tones[tone], className)}>
+  <slot />
+</span>

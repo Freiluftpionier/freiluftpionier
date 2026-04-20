@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BlogCard from '../ui/BlogCard.astro';
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<Section eyebrow="Magazin" title="Reiseberichte, Einordnung und Tipps aus der Praxis" description="Content-Marketing mit Haltung: lesefreundlich, thematisch fokussiert und eng mit den eigentlichen Angeboten verbunden.">
+  <div class="grid gap-6 lg:grid-cols-3">
+    {posts.map((post) => <BlogCard post={post} />)}
+  </div>
+  <div class="mt-10">
+    <Button href="/blog" variant="secondary">Zum Magazin</Button>
+  </div>
+</Section>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  routeId?: string;
+  embedCode?: string;
+  url?: string;
+  title?: string;
+}
+
+const { routeId, embedCode, url, title = 'Outdooractive-Karte' } = Astro.props;
+
+const src =
+  url ??
+  (routeId && import.meta.env.PUBLIC_OUTDOORACTIVE_EMBED_BASE
+    ? `${import.meta.env.PUBLIC_OUTDOORACTIVE_EMBED_BASE}${routeId}`
+    : undefined);
+---
+
+<div class="surface-card overflow-hidden p-3 sm:p-4">
+  {embedCode ? (
+    <div class="aspect-[16/10] [&_iframe]:h-full [&_iframe]:w-full [&_iframe]:rounded-[1.5rem]" set:html={embedCode} />
+  ) : src ? (
+    <div class="overflow-hidden rounded-[1.5rem] border border-brand-100">
+      <iframe
+        title={title}
+        src={src}
+        class="aspect-[16/10] w-full"
+        loading="lazy"
+        allowfullscreen
+      />
+    </div>
+  ) : (
+    <div class="flex aspect-[16/10] items-center justify-center rounded-[1.5rem] border border-dashed border-brand-200 bg-brand-50/60 px-6 text-center text-sm leading-7 text-brand-700">
+      Für diese Tour ist aktuell keine Outdooractive-Route hinterlegt. Auf Anfrage stelle ich die Route oder GPX-Daten individuell bereit.
+    </div>
+  )}
+</div>

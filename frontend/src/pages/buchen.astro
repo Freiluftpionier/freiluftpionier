@@ -1,0 +1,28 @@
+---
+import AvailabilityCalendarIsland from '../components/islands/AvailabilityCalendarIsland';
+import EventCard from '../components/ui/EventCard.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/ui/Section.astro';
+import { getActiveAccommodationUnits, getAvailabilityRules, getUpcomingEvents } from '../lib/supabase/queries';
+
+const events = await getUpcomingEvents();
+const units = await getActiveAccommodationUnits();
+const rules = await getAvailabilityRules();
+---
+
+<PageLayout
+  title="Buchen"
+  description="Schlanker Buchungseinstieg für Veranstaltungen, Verfügbarkeiten und naturnahe Übernachtungsanfragen."
+  eyebrow="Buchung & Anfrage"
+  canonicalPath="/buchen"
+>
+  <Section title="Veranstaltungen direkt anfragen" description="Buchbare Termine kommen aus Supabase und sind bewusst von den redaktionellen Tourenseiten getrennt.">
+    <div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+      {events.map((event) => <EventCard event={event} />)}
+    </div>
+  </Section>
+
+  <Section title="Verfügbarkeit für Dehnamühle und Wanderrast" description="Die erste Version zeigt freie und blockierte Zeiträume und verarbeitet Anfragen serverseitig.">
+    <AvailabilityCalendarIsland client:load units={units} rules={rules} />
+  </Section>
+</PageLayout>

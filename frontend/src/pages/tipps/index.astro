@@ -1,0 +1,30 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import SearchBarIsland from '../../components/islands/SearchBarIsland';
+import TipCard from '../../components/ui/TipCard.astro';
+import Section from '../../components/ui/Section.astro';
+import { getTips } from '../../lib/content';
+
+const tips = await getTips();
+const searchItems = tips.map((tip) => ({
+  title: tip.data.title,
+  excerpt: tip.data.excerpt,
+  url: `/tipps/${tip.slug}`,
+  meta: `${tip.data.category} ${tip.data.tags.join(' ')}`,
+  type: tip.data.category,
+}));
+---
+
+<PageLayout
+  title="Tipps"
+  description="Praktische Hinweise zu Ausrüstung, Tourenplanung, Familienrouten und Verhalten in der Natur."
+  eyebrow="Content Collection: tips"
+  canonicalPath="/tipps"
+>
+  <Section title="Tipps & Tricks" description="Ratgeberinhalte bleiben in Astro Content Collections, damit Redaktion, SEO und Pflege klar von Buchungslogik getrennt sind.">
+    <SearchBarIsland client:load items={searchItems} placeholder="Tipps durchsuchen" />
+    <div class="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+      {tips.map((tip) => <TipCard tip={tip} />)}
+    </div>
+  </Section>
+</PageLayout>

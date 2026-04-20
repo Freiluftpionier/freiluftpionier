@@ -1,0 +1,15 @@
+---
+import Section from '../ui/Section.astro';
+import { homepageFaq } from '../../lib/site';
+---
+
+<Section eyebrow="FAQ" title="Häufige Fragen" description="Ein klarer erster Überblick zu Buchung, Zielgruppen und dem Charakter der Formate.">
+  <div class="grid gap-4">
+    {homepageFaq.map((item) => (
+      <details class="surface-card p-6">
+        <summary class="cursor-pointer list-none text-xl font-semibold text-pine">{item.question}</summary>
+        <p class="mt-4 max-w-4xl text-sm leading-7 text-slate-600">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</Section>

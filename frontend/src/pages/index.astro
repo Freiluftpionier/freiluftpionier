@@ -1,0 +1,62 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ContactCTA from '../components/ui/ContactCTA.astro';
+import BlogTeaserSection from '../components/sections/BlogTeaserSection.astro';
+import CorporateSection from '../components/sections/CorporateSection.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import OfferGridSection from '../components/sections/OfferGridSection.astro';
+import SignatureTourSection from '../components/sections/SignatureTourSection.astro';
+import TrekkingPlaceSection from '../components/sections/TrekkingPlaceSection.astro';
+import USPSection from '../components/sections/USPSection.astro';
+import { getBlogPosts, getFeaturedTours, getOffers } from '../lib/content';
+import { getActiveAccommodationUnits } from '../lib/supabase/queries';
+
+const featuredTours = await getFeaturedTours();
+const signatureTour = featuredTours.find((tour) => tour.slug === 'historische-saale-expedition') ?? featuredTours[0];
+const offers = await getOffers();
+const posts = (await getBlogPosts()).slice(0, 3);
+const units = await getActiveAccommodationUnits();
+
+const offerHighlights = [
+  {
+    title: 'Historische Saale-Expedition',
+    description: 'Signature-Tour für Gäste, die Natur, Regionalgeschichte und ruhige Führung verbinden möchten.',
+    href: '/touren/historische-saale-expedition',
+    label: 'Tour entdecken',
+  },
+  {
+    title: 'Firmenevents in der Natur',
+    description: 'Konzentrierte Naturformate mit Gesprächsraum, Dramaturgie und regionalem Profil statt Standard-Offsite.',
+    href: '/angebote/firmenformate',
+    label: 'Firmenformate',
+  },
+  {
+    title: 'Trekkingplatz / Basecamp Dehnamühle',
+    description: 'Ruhiger Ausgangspunkt für mehrtägige Formate, Wanderrast und naturnahe Aufenthalte.',
+    href: '/angebote/dehnamuehle',
+    label: 'Basecamp ansehen',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'FreiluftPionier',
+  description: 'Premium-Wanderführer und naturbasierte Firmenformate in Ostthüringen',
+  areaServed: 'Jena, Saaletal, Ostthüringer Schiefergebirge',
+  url: Astro.site?.toString() ?? 'https://freiluftpionier.example',
+};
+---
+
+<MainLayout structuredData={structuredData}>
+  <HeroSection />
+  <USPSection />
+  <OfferGridSection highlights={offerHighlights} offers={offers} />
+  {signatureTour && <SignatureTourSection tour={signatureTour} />}
+  <CorporateSection />
+  <TrekkingPlaceSection units={units} />
+  <BlogTeaserSection posts={posts} />
+  <FAQSection />
+  <ContactCTA />
+</MainLayout>

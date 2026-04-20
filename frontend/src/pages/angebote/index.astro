@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Card from '../../components/ui/Card.astro';
+import Button from '../../components/ui/Button.astro';
+import { getOffers } from '../../lib/content';
+
+const offers = await getOffers();
+---
+
+<PageLayout
+  title="Angebote"
+  description="Geführte Wanderungen, Firmenformate, Mehrtagestouren und naturnahe Aufenthalte in einer bewusst schlanken Premium-Struktur."
+  eyebrow="Leistungsübersicht"
+>
+  <Section title="Angebotsarten" description="Alle Formate folgen demselben Grundsatz: ruhig, hochwertig, naturverbunden und professionell erweiterbar.">
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {offers.map((offer) => (
+        <Card>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">{offer.data.audience}</p>
+          <h2 class="mt-4 text-3xl">{offer.data.title}</h2>
+          <p class="mt-4 text-sm leading-7 text-slate-600">{offer.data.excerpt}</p>
+          <ul class="mt-6 space-y-2 text-sm leading-7 text-slate-600">
+            {offer.data.summaryPoints.map((point) => <li>{point}</li>)}
+          </ul>
+          <div class="mt-8">
+            <Button href={`/angebote/${offer.slug}`} variant="secondary">Mehr erfahren</Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import TourCard from '../../components/ui/TourCard.astro';
+import Container from '../../components/ui/Container.astro';
+import { getRelatedTours } from '../../lib/content';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const tips = await getCollection('tips');
+  return tips.map((tip) => ({
+    params: { slug: tip.slug },
+    props: { tip },
+  }));
+}
+
+const { tip } = Astro.props;
+const { Content } = await render(tip);
+const relatedTours = await getRelatedTours(tip.data.relatedTours);
+---
+
+<BlogLayout
+  title={tip.data.title}
+  description={tip.data.excerpt}
+  category={tip.data.category}
+  tags={tip.data.tags}
+  canonicalPath={`/tipps/${tip.slug}`}
+>
+  <Content />
+
+  {relatedTours.length > 0 && (
+    <div class="mt-10">
+      <h2 class="text-3xl">Passende Touren</h2>
+      <Container class="mt-6 !px-0">
+        <div class="grid gap-6 lg:grid-cols-2">
+          {relatedTours.map((tour) => <TourCard tour={tour} />)}
+        </div>
+      </Container>
+    </div>
+  )}
+</BlogLayout>

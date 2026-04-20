@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+
+interface Props {
+  tip: CollectionEntry<'tips'>;
+}
+
+const { tip } = Astro.props;
+---
+
+<Card class="flex h-full flex-col">
+  <div class="flex flex-wrap items-center gap-3">
+    <Badge>{tip.data.category}</Badge>
+  </div>
+  <h3 class="mt-5 text-3xl">{tip.data.title}</h3>
+  <p class="mt-4 text-sm leading-7 text-slate-600">{tip.data.excerpt}</p>
+  <div class="mt-6 flex flex-wrap gap-2">
+    {tip.data.tags.slice(0, 3).map((tag) => <Badge tone="neutral">#{tag}</Badge>)}
+  </div>
+  <div class="mt-8">
+    <Button href={`/tipps/${tip.slug}`} variant="secondary">
+      Tipp lesen
+    </Button>
+  </div>
+</Card>

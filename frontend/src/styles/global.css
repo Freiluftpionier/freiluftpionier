@@ -1,0 +1,107 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-mist font-sans text-base text-ink antialiased;
+    background-image:
+      radial-gradient(circle at top, rgba(124, 196, 183, 0.18), transparent 42%),
+      linear-gradient(180deg, rgba(251, 248, 242, 0.96), rgba(244, 247, 246, 0.96)),
+      var(--freiluft-topography);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-pine;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  img {
+    @apply h-auto max-w-full;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight text-pine;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-4xl border border-white/60 bg-white/85 shadow-card backdrop-blur;
+  }
+
+  .surface-subtle {
+    @apply rounded-4xl border border-brand-100/60 bg-white/70 backdrop-blur;
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-brand-700;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124, 196, 183, 0.32), transparent 40%),
+      radial-gradient(circle at 80% 25%, rgba(202, 163, 109, 0.2), transparent 30%),
+      linear-gradient(145deg, rgba(20, 36, 37, 0.96), rgba(29, 82, 76, 0.88));
+  }
+
+  .prose-freiluft {
+    @apply max-w-none text-base leading-8 text-slate-700;
+  }
+
+  .prose-freiluft h2 {
+    @apply mt-12 text-4xl;
+  }
+
+  .prose-freiluft h3 {
+    @apply mt-10 text-2xl;
+  }
+
+  .prose-freiluft p,
+  .prose-freiluft ul,
+  .prose-freiluft ol {
+    @apply mt-5;
+  }
+
+  .prose-freiluft ul,
+  .prose-freiluft ol {
+    @apply space-y-2 pl-5;
+  }
+
+  .prose-freiluft li::marker {
+    @apply text-brand-600;
+  }
+
+  .prose-freiluft a {
+    @apply font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800;
+  }
+
+  .prose-freiluft blockquote {
+    @apply mt-8 rounded-3xl border-l-4 border-brand-400 bg-brand-50/70 px-6 py-5 text-lg italic text-brand-800;
+  }
+
+  .prose-freiluft hr {
+    @apply my-10 border-brand-100;
+  }
+}

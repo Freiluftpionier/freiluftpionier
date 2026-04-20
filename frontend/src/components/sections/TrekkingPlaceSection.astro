@@ -1,0 +1,32 @@
+---
+import type { AccommodationUnitRecord } from '../../lib/supabase/types';
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  units: AccommodationUnitRecord[];
+}
+
+const { units } = Astro.props;
+---
+
+<Section
+  eyebrow="Übernachten"
+  title="Dehnamühle und Wanderrast als naturnahe Ankerpunkte"
+  description="Kein überkomplexes Unterkunftssystem, sondern glaubwürdige Aufenthaltsorte mit schlanker Anfrage- und Verfügbarkeitslogik."
+>
+  <div class="grid gap-6 md:grid-cols-2">
+    {units.map((unit) => (
+      <Card>
+        <h3 class="text-3xl">{unit.title}</h3>
+        <p class="mt-4 text-sm leading-7 text-slate-600">{unit.description}</p>
+        <p class="mt-4 text-sm font-medium text-brand-700">{unit.pricing_info}</p>
+        <div class="mt-8 flex gap-3">
+          <Button href={`/angebote/${unit.slug}`} variant="secondary">Mehr erfahren</Button>
+          <Button href="/buchen" variant="ghost">Verfügbarkeit prüfen</Button>
+        </div>
+      </Card>
+    ))}
+  </div>
+</Section>

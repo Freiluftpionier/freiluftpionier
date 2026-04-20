@@ -1,0 +1,36 @@
+---
+import Button from './Button.astro';
+import Container from './Container.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Passt eine Tour, ein Firmenformat oder eine Übernachtungsanfrage zu Ihrem Vorhaben?',
+  description = 'In einem kurzen Gespräch klären wir Anspruch, Gruppengröße, Dramaturgie und den passenden Rahmen für Ihr Format in Ostthüringen.',
+} = Astro.props;
+---
+
+<section class="py-16 sm:py-20">
+  <Container>
+    <div class="hero-glow overflow-hidden rounded-[2rem] px-6 py-10 text-white shadow-soft sm:px-10 sm:py-12">
+      <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/80">
+        Persönliche Planung
+      </span>
+      <div class="mt-5 max-w-3xl">
+        <h2 class="text-4xl text-white sm:text-5xl">{title}</h2>
+        <p class="mt-4 text-lg leading-8 text-white/80">{description}</p>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href="/kontakt" variant="secondary" class="border-white/30 bg-white text-pine hover:bg-white/90">
+          Gespräch vereinbaren
+        </Button>
+        <Button href="/buchen" variant="ghost" class="text-white hover:bg-white/10">
+          Buchungsoptionen ansehen
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

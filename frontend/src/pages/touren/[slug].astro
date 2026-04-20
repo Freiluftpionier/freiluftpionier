@@ -1,0 +1,129 @@
+---
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import ContactCTA from '../../components/ui/ContactCTA.astro';
+import Container from '../../components/ui/Container.astro';
+import Badge from '../../components/ui/Badge.astro';
+import BlogCard from '../../components/ui/BlogCard.astro';
+import TipCard from '../../components/ui/TipCard.astro';
+import OutdooractiveEmbed from '../../components/content/OutdooractiveEmbed.astro';
+import { formatCurrency, toSentenceList, withBase } from '../../lib/utils';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const tours = await getCollection('tours');
+  return tours.map((tour) => ({
+    params: { slug: tour.slug },
+    props: { tour },
+  }));
+}
+
+const { tour } = Astro.props;
+const { Content } = await render(tour);
+
+const allBlogPosts = await getCollection('blog');
+const allTips = await getCollection('tips');
+const relatedPosts = allBlogPosts.filter((post) => post.data.relatedTours.includes(tour.slug)).slice(0, 2);
+const relatedTips = allTips.filter((tip) => tip.data.relatedTours.includes(tour.slug)).slice(0, 2);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: tour.data.title,
+  description: tour.data.description,
+  itinerary: tour.data.highlights,
+};
+---
+
+<MainLayout
+  title={tour.data.seo.title}
+  description={tour.data.seo.description}
+  canonicalPath={`/touren/${tour.slug}`}
+  structuredData={structuredData}
+>
+  <section class="py-14 sm:py-20">
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="surface-card hero-glow px-6 py-10 text-white sm:px-10 sm:py-14">
+          <div class="flex flex-wrap gap-2">
+            <Badge tone="neutral">{tour.data.region}</Badge>
+            <Badge tone="sand">{tour.data.difficulty}</Badge>
+          </div>
+          <h1 class="mt-6 text-5xl text-white sm:text-6xl">{tour.data.title}</h1>
+          <p class="mt-5 max-w-3xl text-lg leading-8 text-white/80">{tour.data.description}</p>
+        </div>
+        <div class="surface-card p-8">
+          <dl class="grid grid-cols-2 gap-4 text-sm text-slate-600">
+            <div><dt class="font-semibold text-pine">Distanz</dt><dd>{tour.data.distanceKm} km</dd></div>
+            <div><dt class="font-semibold text-pine">Höhenmeter</dt><dd>{tour.data.elevationGain} m</dd></div>
+            <div><dt class="font-semibold text-pine">Dauer</dt><dd>{tour.data.duration}</dd></div>
+            <div><dt class="font-semibold text-pine">Preis</dt><dd>ab {formatCurrency(tour.data.priceFrom)}</dd></div>
+            <div><dt class="font-semibold text-pine">Saison</dt><dd>{toSentenceList(tour.data.season)}</dd></div>
+            <div><dt class="font-semibold text-pine">Gruppe</dt><dd>{tour.data.groupSizeMin} bis {tour.data.groupSizeMax}</dd></div>
+          </dl>
+          <h2 class="mt-8 text-3xl">Highlights</h2>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+            {tour.data.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+          <h2 class="mt-8 text-3xl">Ausrüstung</h2>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+            {tour.data.equipment.map((equipment) => <li>{equipment}</li>)}
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <Container class="grid gap-6 pb-10 lg:grid-cols-[0.72fr_0.28fr]">
+    <div class="surface-card px-6 py-8 sm:px-10">
+      <div class="prose-freiluft">
+        <Content />
+      </div>
+    </div>
+    <aside class="space-y-6">
+      <OutdooractiveEmbed
+        routeId={tour.data.outdooractiveRouteId}
+        embedCode={tour.data.outdooractiveEmbedCode}
+        url={tour.data.outdooractiveUrl}
+      />
+      <div class="surface-card p-6">
+        <h2 class="text-2xl">Planung & Anfrage</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          Diese Tour ist redaktionell gepflegt. Konkrete Termine werden separat als Veranstaltungen geführt oder individuell geplant.
+        </p>
+        <div class="mt-6 flex flex-col gap-3">
+          <a href={withBase('/veranstaltungen')} class="rounded-full bg-brand-600 px-5 py-3 text-center text-sm font-semibold text-white">Veranstaltungen ansehen</a>
+          <a href={withBase('/kontakt')} class="rounded-full border border-brand-200 px-5 py-3 text-center text-sm font-semibold text-brand-700">Individuell anfragen</a>
+        </div>
+      </div>
+    </aside>
+  </Container>
+
+  {(relatedPosts.length > 0 || relatedTips.length > 0) && (
+    <section class="pb-10 pt-6">
+      <Container>
+        <div class="grid gap-6 xl:grid-cols-2">
+          {relatedPosts.length > 0 && (
+            <div>
+              <h2 class="mb-6 text-3xl">Passende Magazinbeiträge</h2>
+              <div class="grid gap-6">
+                {relatedPosts.map((post) => <BlogCard post={post} />)}
+              </div>
+            </div>
+          )}
+          {relatedTips.length > 0 && (
+            <div>
+              <h2 class="mb-6 text-3xl">Passende Tipps</h2>
+              <div class="grid gap-6">
+                {relatedTips.map((tip) => <TipCard tip={tip} />)}
+              </div>
+            </div>
+          )}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <ContactCTA />
+</MainLayout>

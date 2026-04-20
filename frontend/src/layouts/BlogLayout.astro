@@ -1,0 +1,54 @@
+---
+import MainLayout from './MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import ContactCTA from '../components/ui/ContactCTA.astro';
+import { formatDate } from '../lib/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  category?: string;
+  tags?: string[];
+  publishedAt?: string;
+  canonicalPath?: string;
+  image?: string;
+}
+
+const { title, description, category, tags = [], publishedAt, canonicalPath, image } = Astro.props;
+---
+
+<MainLayout title={title} description={description} canonicalPath={canonicalPath} image={image}>
+  <article class="pb-8">
+    <header class="py-14 sm:py-18">
+      <Container class="max-w-4xl">
+        <div class="surface-card px-6 py-10 sm:px-10">
+          <div class="flex flex-wrap items-center gap-3">
+            {category && <Badge>{category}</Badge>}
+            {publishedAt && <span class="text-sm text-slate-500">{formatDate(publishedAt)}</span>}
+          </div>
+          <h1 class="mt-6 text-5xl sm:text-6xl">{title}</h1>
+          <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{description}</p>
+          {tags.length > 0 && (
+            <div class="mt-6 flex flex-wrap gap-2">
+              {tags.map((tag) => <Badge tone="neutral">#{tag}</Badge>)}
+            </div>
+          )}
+        </div>
+      </Container>
+    </header>
+
+    <Container class="max-w-4xl">
+      <div class="surface-card px-6 py-8 sm:px-10 sm:py-10">
+        <div class="prose-freiluft">
+          <slot />
+        </div>
+      </div>
+    </Container>
+  </article>
+
+  <ContactCTA
+    title="Aus einem Artikel soll ein echtes Erlebnis werden?"
+    description="Wenn Sie eine Route, ein Thema oder ein passendes Firmenformat weiterdenken möchten, plane ich das nächste Format gern gemeinsam mit Ihnen."
+  />
+</MainLayout>

@@ -1,0 +1,37 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+---
+
+<Section
+  eyebrow="Firmenformate"
+  title="Draußen denken, fokussiert arbeiten"
+  description="Firmenformate sind kein Beiwerk, sondern bewusst gestaltete Naturtage für Gespräche, Perspektivwechsel und konzentrierte Begegnung."
+>
+  <Card class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <div>
+      <h3 class="text-3xl">Für Teams, Führungskräfte und anspruchsvolle Offsite-Tage</h3>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Ob Halbtagesformat, Teamtag oder mehrtägige Naturauszeit: Die Dramaturgie wird aus Zielbild, Gruppengröße und Landschaft heraus entwickelt.
+      </p>
+      <div class="mt-8">
+        <Button href="/angebote/firmenformate">Firmenformate entdecken</Button>
+      </div>
+    </div>
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="surface-subtle p-5">
+        <h4 class="text-xl">Strategiegespräch</h4>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Klare Moderationsfenster ohne den Tag künstlich zu überformen.</p>
+      </div>
+      <div class="surface-subtle p-5">
+        <h4 class="text-xl">Rhythmus</h4>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Wechsel aus Bewegung, Gespräch und konzentrierter Pause.</p>
+      </div>
+      <div class="surface-subtle p-5">
+        <h4 class="text-xl">Regionaler Rahmen</h4>
+        <p class="mt-3 text-sm leading-7 text-slate-600">Natur und Geschichte schaffen einen charaktervollen Kontext statt austauschbarer Eventlogik.</p>
+      </div>
+    </div>
+  </Card>
+</Section>
